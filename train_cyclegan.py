@@ -141,7 +141,7 @@ def train():
     latent_dim = 8
     lambda_cycle = 10.0
     lambda_latent = 0.5 # New hyperparameter for LVM
-    epochs = 40
+    epochs = 150
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     # --- Models & Optimizers ---
@@ -241,7 +241,7 @@ def train():
         G_AB.train() # Set back to training mode
 
         if (epoch + 1) % 5 == 0:
-            checkpoint_name = f"G_AB_epoch_{epoch + 1}.pth"
+            checkpoint_name = f"G_AB_epoch_{epoch + 41}.pth"
             torch.save(G_AB.state_dict(), checkpoint_name)
             torch.save(G_BA.state_dict(), f"G_BA_epoch_{epoch + 1}.pth")
             print(f"Checkpoint saved: {checkpoint_name}")
